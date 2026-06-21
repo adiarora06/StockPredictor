@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>OpenVC-AI — Market Dashboard</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <div class="container">
+        <h1>OpenVC-AI Market Dashboard</h1>
+        <p class="tagline">Browse stocks and request forecasts powered by the backend AI agents.</p>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="controls">
+        <input id="search" class="big-search" placeholder="Enter ticker symbol, e.g. AMZN" />
+        <label class="small">
+          Horizon days:
+          <input id="horizon" type="number" value="30" min="1" max="3650" />
+        </label>
+        <label class="small">
+          <input id="include_news" type="checkbox" checked /> Include news
+        </label>
+        <div class="toggles" style="display:flex;gap:10px;align-items:center;margin-left:8px;">
+          <label class="small"><input id="toggle-history" type="checkbox" checked /> History</label>
+          <label class="small"><input id="toggle-median" type="checkbox" checked /> Median</label>
+          <label class="small"><input id="toggle-band" type="checkbox" checked /> Confidence band</label>
+          <label class="small"><input id="toggle-simpaths" type="checkbox" checked /> Sample paths</label>
+        </div>
+      </section>
+
+      <section>
+        <div id="top-stocks" class="top-stocks"></div>
+      </section>
+
+      <section>
+        <h2>Stocks</h2>
+        <div id="tickers" class="grid"></div>
+      </section>
+
+      <section>
+        <h2>Forecast</h2>
+        <div class="forecast-area" id="forecast-area">
+          <div class="forecast-left">
+            <div id="forecast" class="panel">Select a stock to request a forecast.</div>
+          </div>
+          <div class="forecast-right">
+            <div class="chart-wrap panel" id="chart-wrap">
+              <canvas id="forecastChart" height="520"></canvas>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns@3"></script>
+    <script src="/static/app.js"></script>
+  </body>
+</html>
